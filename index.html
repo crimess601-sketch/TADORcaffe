@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TADOR Caffee | Elegan & Eksklusif</title>
+    
+    <!-- Google Fonts: Playfair Display (Serif/Elegant) & Inter (Sans/Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37', // Classic elegant gold
+                            goldHover: '#B5952F',
+                            dark: '#0A0A0A', // Deep black
+                            darker: '#050505',
+                            gray: '#1A1A1A'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 1)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for an elegant feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B5952F;
+        }
+        
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .gold-text-gradient {
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .card-hover-effect {
+            transition: all 0.4s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-300 font-sans antialiased selection:bg-brand-gold selection:text-brand-dark">
+
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-2xl font-bold tracking-widest text-white uppercase">
+                        TADOR <span class="text-brand-gold">Caffee</span>
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-sm uppercase tracking-wider hover:text-brand-gold transition-colors duration-300">Beranda</a>
+                    <a href="#about" class="text-sm uppercase tracking-wider hover:text-brand-gold transition-colors duration-300">Tentang</a>
+                    <a href="#menu" class="text-sm uppercase tracking-wider hover:text-brand-gold transition-colors duration-300">Menu</a>
+                    <a href="#location" class="text-sm uppercase tracking-wider hover:text-brand-gold transition-colors duration-300">Lokasi</a>
+                    <a href="https://wa.me/6281390516116/" target="_blank" class="border border-brand-gold text-brand-gold px-5 py-2 rounded hover:bg-brand-gold hover:text-brand-dark transition-all duration-300 text-sm uppercase tracking-wider">
+                        Reservasi
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-brand-gold focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brand-darker border-t border-brand-gold/20">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-base uppercase tracking-wider hover:text-brand-gold">Beranda</a>
+                <a href="#about" class="block px-3 py-2 text-base uppercase tracking-wider hover:text-brand-gold">Tentang</a>
+                <a href="#menu" class="block px-3 py-2 text-base uppercase tracking-wider hover:text-brand-gold">Menu</a>
+                <a href="#location" class="block px-3 py-2 text-base uppercase tracking-wider hover:text-brand-gold">Lokasi</a>
+                <a href="https://wa.me/6281390516116/" target="_blank" class="block px-3 py-2 text-base text-brand-gold uppercase tracking-wider">Reservasi / WA</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 bg-black/50"></div> <!-- Overlay -->
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-16">
+            <p class="text-brand-gold uppercase tracking-[0.3em] text-sm md:text-base mb-4 font-medium">Selamat Datang di</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight drop-shadow-lg">
+                TADOR <span class="gold-text-gradient font-style: italic">Caffee</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
+                Menyajikan cita rasa kopi premium dan hidangan istimewa dalam suasana yang elegan dan tak terlupakan.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="https://gofood.link/u/J3kz9" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-brand-gold text-brand-dark font-semibold uppercase tracking-wider text-sm rounded hover:bg-brand-goldHover transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-motorcycle"></i> Pesan via GoFood
+                </a>
+                <a href="#menu" class="w-full sm:w-auto px-8 py-4 border-2 border-brand-gold text-brand-gold font-semibold uppercase tracking-wider text-sm rounded hover:bg-brand-gold hover:text-brand-dark transition-all duration-300">
+                    Lihat Menu
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-brand-gold hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-brand-darker relative border-t border-brand-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-[1px] w-12 bg-brand-gold"></div>
+                        <span class="text-brand-gold uppercase tracking-widest text-sm">Cerita Kami</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">
+                        Elegansi dalam Setiap <br/><span class="italic text-brand-gold">Sesapan & Gigitan</span>
+                    </h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed font-light">
+                        TADOR Caffee hadir sebagai destinasi sempurna bagi Anda yang menghargai kualitas. Kami memadukan biji kopi pilihan dengan keahlian barista profesional untuk menghasilkan minuman yang membangkitkan semangat. 
+                    </p>
+                    <p class="text-gray-400 mb-10 leading-relaxed font-light">
+                        Ditemani dengan berbagai hidangan spesial yang diracik oleh koki handal, kami berkomitmen memberikan pengalaman kuliner terbaik dalam balutan suasana yang mewah dan nyaman.
+                    </p>
+                    
+                    <!-- Operation Hours Box -->
+                    <div class="bg-brand-gray p-8 rounded-lg border border-brand-gold/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-white font-serif text-xl mb-2 flex items-center gap-2">
+                                <i class="far fa-clock text-brand-gold"></i> Jam Operasional
+                            </h3>
+                            <p class="text-gray-400 text-sm">Buka setiap hari untuk melayani Anda.</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <span class="block text-3xl font-serif text-brand-gold">08.30 <span class="text-lg text-gray-500">-</span> 23.00</span>
+                            <span class="text-xs uppercase tracking-widest text-gray-500">Waktu Indonesia Barat</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4 relative">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Cafe Interior" class="rounded-lg object-cover h-64 w-full shadow-2xl mt-8">
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coffee Pouring" class="rounded-lg object-cover h-80 w-full shadow-2xl border border-brand-gold/20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="flex justify-center items-center gap-4 mb-4">
+                    <div class="h-[1px] w-8 bg-brand-gold"></div>
+                    <span class="text-brand-gold uppercase tracking-widest text-sm">saran menu</span>
+                    <div class="h-[1px] w-8 bg-brand-gold"></div>
+                </div>
+                <h2 class="font-serif text-4xl md:text-5xl text-white">Tador <span class="italic">caffee</span></h2>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Menu Item 1: Kopi -->
+                <div class="bg-brand-gray rounded-lg overflow-hidden border border-brand-gold/10 card-hover-effect group">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kopi TADOR" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-xl text-white">Kopi Signature</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">Racikan kopi nusantara pilihan dengan aroma memikat, diseduh sempurna oleh barista kami.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 2: Es Coklat -->
+                <div class="bg-brand-gray rounded-lg overflow-hidden border border-brand-gold/10 card-hover-effect group">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Es Coklat" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-xl text-white">Es Coklat Premium</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">Manis dan pekatnya cokelat asli yang disajikan dingin, memberikan kesegaran mewah yang haqiqi.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 3: Nasi Goreng -->
+                <div class="bg-brand-gray rounded-lg overflow-hidden border border-brand-gold/10 card-hover-effect group">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nasi Goreng" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-xl text-white">Nasi Goreng Spesial</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">Sajian klasik dengan bumbu rahasia TADOR, lengkap dengan pelengkap istimewa yang menggugah selera.</p>
+                    </div>
+                </div>
+
+                <!-- Menu Item 4: Kentang Goreng -->
+                <div class="bg-brand-gray rounded-lg overflow-hidden border border-brand-gold/10 card-hover-effect group">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1576107232684-1279f390859f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kentang Goreng" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-serif text-xl text-white">Kentang Goreng</h3>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-4 line-clamp-2">Renyah di luar, lembut di dalam. Camilan sempurna untuk menemani waktu santai Anda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Menu Notice -->
+            <div class="mt-16 text-center border border-brand-gold/20 bg-brand-gray/50 p-8 rounded-lg max-w-3xl mx-auto">
+                <i class="fas fa-utensils text-brand-gold text-3xl mb-4"></i>
+                <h3 class="font-serif text-2xl text-white mb-2">Dan Masih Banyak Lagi...</h3>
+                <p class="text-gray-400 mb-6 font-light">Kami memiliki berbagai menu lezat lainnya yang siap memanjakan lidah Anda. Jelajahi menu lengkap kami melalui GoFood atau kunjungi langsung cafe kami.</p>
+                <a href="https://gofood.link/u/J3kz9" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-brand-gold text-brand-dark font-semibold uppercase tracking-wider text-sm rounded hover:bg-white hover:text-brand-dark transition-all duration-300">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Eksplor Menu di GoFood
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="py-24 bg-brand-darker relative border-t border-brand-gold/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Location Details -->
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="h-[1px] w-12 bg-brand-gold"></div>
+                        <span class="text-brand-gold uppercase tracking-widest text-sm">Kunjungi Kami</span>
+                    </div>
+                    <h2 class="font-serif text-4xl md:text-5xl text-white mb-10 leading-tight">
+                        Lokasi <span class="italic text-brand-gold">TADOR caffee</span>
+                    </h2>
+
+                    <div class="space-y-8">
+                        <!-- Address -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-gray border border-brand-gold/30 flex items-center justify-center flex-shrink-0 text-brand-gold">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-xl mb-2">Alamat Lengkap</h4>
+                                <p class="text-gray-400 leading-relaxed font-light text-sm">
+                                    RT.1/RW.1, Pejaten Timur, Ps. Minggu,<br>
+                                    Kota Jakarta Selatan,<br>
+                                    Daerah Khusus Ibukota Jakarta 12510<br>
+                                     <span class="text-brand-gold text-xs mt-1 block">Plus Code: PRPV+5G Pejaten Timur</span>
+                                     <a href="https://maps.app.goo.gl/QboUEdbJeGqgY4qXA" target="_blank" class="inline-flex items-center gap-2 text-sm text-[#25D366] hover:text-white transition-colors border-b border-[#25D366] pb-1">
+                                    CEK LOKASI <i class="fas fa-arrow-right text-xs"></i>
+                                   </a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-gray border border-brand-gold/30 flex items-center justify-center flex-shrink-0 text-brand-gold">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-xl mb-2">Hubungi Kami</h4>
+                                <p class="text-gray-400 leading-relaxed font-light text-sm">
+                                    <a href="tel:081390516116" class="hover:text-brand-gold transition-colors">0813-9051-6116</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-gray border border-brand-gold/30 flex items-center justify-center flex-shrink-0 text-[#25D366]">
+                                <i class="fab fa-whatsapp text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-xl mb-2">WhatsApp / Reservasi</h4>
+                                <p class="text-gray-400 leading-relaxed font-light text-sm mb-3">
+                                    Punya pertanyaan atau ingin mereservasi meja? Hubungi admin kami.
+                                </p>
+                                <a href="https://wa.me/6281390516116/" target="_blank" class="inline-flex items-center gap-2 text-sm text-[#25D366] hover:text-white transition-colors border-b border-[#25D366] pb-1">
+                                    Chat via WhatsApp <i class="fas fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+    <footer class="bg-black pt-16 pb-8 border-t border-brand-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                
+                <!-- Brand Column -->
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="font-serif text-2xl font-bold tracking-widest text-white uppercase block mb-6">
+                        TADOR <span class="text-brand-gold">Caffee</span>
+                    </a>
+                    <p class="text-gray-500 text-sm leading-relaxed font-light pr-4">
+                        Menyajikan rasa, menciptakan cerita. TADOR Caffee adalah tempat di mana elegan bertemu dengan kenyamanan dalam setiap sajian.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-6 uppercase tracking-wider">Tautan Cepat</h4>
+                    <ul class="space-y-3 text-sm text-gray-500 font-light">
+                        <li><a href="#home" class="hover:text-brand-gold transition-colors">Beranda</a></li>
+                        <li><a href="#about" class="hover:text-brand-gold transition-colors">Tentang Kami</a></li>
+                        <li><a href="#menu" class="hover:text-brand-gold transition-colors">Menu Eksklusif</a></li>
+                        <li><a href="#location" class="hover:text-brand-gold transition-colors">Lokasi & Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Connect -->
+                <div>
+                    <h4 class="text-white font-serif text-lg mb-6 uppercase tracking-wider">Terhubung Bersama Kami</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="https://wa.me/6281390516116/" target="_blank" class="w-10 h-10 rounded-full bg-brand-gray flex items-center justify-center text-gray-400 hover:text-[#25D366] hover:border-[#25D366] border border-transparent transition-all">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <!-- Add IG/Facebook links here if available in the future -->
+                        <a href="#" class="w-10 h-10 rounded-full bg-brand-gray flex items-center justify-center text-gray-400 hover:text-brand-gold hover:border-brand-gold border border-transparent transition-all">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <a href="https://gofood.link/u/J3kz9" target="_blank" class="inline-block px-4 py-2 bg-[#EE2737] text-white text-xs font-bold rounded uppercase tracking-wide hover:bg-opacity-90 transition-opacity">
+                        Order via GoFood
+                    </a>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 text-center md:flex md:justify-between md:items-center">
+                <p class="text-gray-600 text-xs font-light">
+                    &copy; 2023 TADOR Caffee.
+                </p>
+                <p class="text-gray-600 text-xs font-light mt-2 md:mt-0">
+                    JAKARTA <i class="fas fa-heart text-brand-gold/50 mx-1"></i> SELATAN
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.padding = "0.5rem 0";
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.style.padding = "1rem 0";
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
